@@ -22,6 +22,15 @@ import requests
 
 load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "venv", ".env"))
 
+# Support both local .env and Streamlit Community Cloud st.secrets
+if not os.getenv("GROQ_API_KEY"):
+    try:
+        import streamlit as st
+        if "GROQ_API_KEY" in st.secrets:
+            os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+    except Exception:
+        pass
+
 # -------------------
 # 1. LLM + embeddings
 # -------------------
