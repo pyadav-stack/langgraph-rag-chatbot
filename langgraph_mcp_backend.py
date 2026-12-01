@@ -1,7 +1,8 @@
 from langgraph.graph import StateGraph, START, END
 from typing import TypedDict, Annotated
 from langchain_core.messages import BaseMessage, HumanMessage
-from langchain_openai import ChatOpenAI
+import os
+from langchain_groq import ChatGroq
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
@@ -14,7 +15,7 @@ import requests
 import asyncio
 import threading
 
-load_dotenv()
+load_dotenv(dotenv_path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "venv", ".env"))
 
 # Dedicated async loop for backend tasks
 _ASYNC_LOOP = asyncio.new_event_loop()
@@ -38,7 +39,7 @@ def submit_async_task(coro):
 # -------------------
 # 1. LLM
 # -------------------
-llm = ChatOpenAI()
+llm = ChatGroq(model="openai/gpt-oss-120b")
 
 # -------------------
 # 2. Tools
